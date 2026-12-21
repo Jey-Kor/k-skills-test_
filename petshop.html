@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한강 나들목 반려견 상권 비교</title>
+<style>
+  :root { color-scheme: light; --ink: #1f2328; --muted: #5f6670; --line: #e3e5e8; }
+  body { font-family: "Malgun Gothic", sans-serif; max-width: 1100px; margin: 0 auto; padding: 16px; color: var(--ink); background: #fff; line-height: 1.6; }
+  h1 { font-size: 26px; margin: 8px 0; }
+  h2 { font-size: 19px; margin: 36px 0 8px; }
+  .note { font-size: 13px; color: var(--muted); }
+  #error { color: #b00020; }
+  .filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0; }
+  .filters button { font: inherit; font-size: 14px; padding: 5px 14px; border: 1px solid #b9bec5; background: #fff; border-radius: 6px; cursor: pointer; }
+  .filters button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { border-bottom: 1px solid var(--line); padding: 7px 10px; text-align: left; white-space: nowrap; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; margin-bottom: 8px; }
+  .key { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 5px; }
+  .row { display: grid; grid-template-columns: 110px 1fr 56px; align-items: center; gap: 8px; margin: 8px 0; font-size: 14px; }
+  .bar { display: flex; gap: 2px; height: 22px; }
+  .seg { display: flex; align-items: center; justify-content: center; font-size: 12px; min-width: 16px; color: var(--ink); }
+  .seg:last-child { border-radius: 0 4px 4px 0; }
+  .total { text-align: right; font-variant-numeric: tabular-nums; }
+  #places td:nth-child(2), #places td:nth-child(4), #places td:nth-child(5) { white-space: normal; }
+  #places th, #places td { padding: 6px; font-size: 13px; }
+  #tip { position: fixed; display: none; pointer-events: none; background: var(--ink); color: #fff; font-size: 12px; padding: 6px 9px; border-radius: 6px; max-width: 260px; z-index: 100; }
+  #map { width: 100%; height: 520px; background: #eee; border-radius: 8px; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 3px rgba(0,0,0,.6); cursor: pointer; }
+  .gate { background: var(--ink); color: #fff; font-size: 12px; padding: 2px 7px; border-radius: 4px; white-space: nowrap; }
+</style>
+</head>
+<body>
+<h1>여의도·이촌·광나루 나들목 반려견 상권 비교</h1>
+<p class="note" id="meta"></p>
+<p id="error"></p>
+<div class="filters" id="scope" role="group" aria-label="비교 범위"></div>
+
+<h2>한눈에 보기</h2>
+<div class="scroll"><table id="summary"></table></div>
+<ul id="findings"></ul>
+
+<h2>업종별 장소 수</h2>
+<div class="legend" id="legend"></div>
+<div id="chart"></div>
+<p class="note">같은 장소가 두 나들목의 반경에 모두 들면 지역 합계에서는 한 번만 셉니다. 막대를 가리키면 상호가 보입니다.</p>
+
+<h2>나들목별 장소 수</h2>
+<div id="gateChart"></div>
+
+<h2>공원 추정 인구</h2>
+<div id="popChart"></div>
+<p class="note" id="popNote"></p>
+
+<h2>지도</h2>
+<p class="note">원은 나들목 반경 500m, 점은 조회된 장소입니다. 점 색은 위 업종 색과 같고, 점을 누르면 상호와 업종이 나옵니다.</p>
+<div class="filters" id="zoom" role="group" aria-label="지도 확대 지역"></div>
+<div id="map"></div>
+
+<h2>장소 목록</h2>
+<div class="scroll"><table id="places"></table></div>
+
+<h2>이 자료의 한계</h2>
+<ul class="note">
+  <li>카카오 지도에 등록되어 키워드 검색에 나온 장소만 셌습니다. 실제 매장이 없다는 뜻은 아닙니다.</li>
+  <li>업종은 카카오 분류를 따랐습니다. 마트·편의점·온라인에서 파는 반려견 식품은 포함되지 않습니다.</li>
+  <li>분류가 "반려동물"로만 된 곳은 식품을 파는지 확인되지 않아 "기타 서비스"에 넣었습니다.</li>
+  <li>동물병원, 미용, 미용학원, 분양업체, 훈련소, 놀이터, 호텔은 비교 대상에서 뺐습니다.</li>
+  <li>거리는 나들목 좌표에서의 직선거리입니다. 매출, 임대료, 유동 인구(나들목 단위)는 조회하지 않았습니다.</li>
+</ul>
+<div id="tip"></div>
+
+<script>
+const SDK_KEY = "8fcbb7b6b364c38e38e9c447c5ce1db2";
+const AREAS = ["여의도", "이촌", "광나루"];
+const GROUPS = [["용품", "#257de0"], ["식품·사료", "#f47230"], ["기타 서비스", "#ee7fac"]];
+const colorOf = g => GROUPS.find(x => x[0] === g)[1];
+const $ = id => document.getElementById(id);
+const el = (tag, text, className) => {
+  const n = document.createElement(tag);
+  if (text !== undefined) n.textContent = text;
+  if (className) n.className = className;
+  return n;
+};
+
+let focusArea = null, data, repOnly = false, map = null, layers = [], info = null;
+
+const gatesIn = area => data.gates.filter(g => g.area === area && (!repOnly || g.representative));
+const placesIn = area => {
+  const m = new Map();
+  gatesIn(area).forEach(g => g.places.forEach(p => { if (!m.has(p.id) || m.get(p.id).distanceM > p.distanceM) m.set(p.id, { ...p, gate: g.name }); }));
+  return [...m.values()].sort((a, b) => a.distanceM - b.distanceM);
+};
+
+function hover(node, text) {
+  const tip = $("tip");
+  const show = (x, y) => { tip.textContent = text; tip.style.display = "block"; tip.style.left = Math.min(x + 12, innerWidth - 280) + "px"; tip.style.top = (y + 12) + "px"; };
+  node.tabIndex = 0;
+  node.setAttribute("aria-label", text);
+  node.addEventListener("mousemove", e => show(e.clientX, e.clientY));
+  node.addEventListener("focus", () => { const r = node.getBoundingClientRect(); show(r.left, r.bottom); });
+  node.addEventListener("mouseleave", () => tip.style.display = "none");
+  node.addEventListener("blur", () => tip.style.display = "none");
+}
+
+function table(target, head, rows, numericFrom) {
+  target.replaceChildren();
+  const tr = target.createTHead().insertRow();
+  head.forEach((h, i) => tr.appendChild(el("th", h, i >= numericFrom ? "num" : "")));
+  const body = target.createTBody();
+  rows.forEach(row => {
+    const r = body.insertRow();
+    row.forEach((v, i) => {
+      const c = r.insertCell();
+      if (i >= numericFrom) c.className = "num";
+      v instanceof Node ? c.appendChild(v) : c.textContent = v;
+    });
+  });
+}
+
+function bars(target, rows, max) {
+  target.replaceChildren();
+  rows.forEach(row => {
+    const line = el("div", undefined, "row");
+    const bar = el("div", undefined, "bar");
+    row.segments.filter(s => s.value > 0).forEach(s => {
+      const seg = el("div", s.label, "seg");
+      seg.style.background = s.color;
+      seg.style.width = (s.value / max * 100) + "%";
+      hover(seg, s.tip);
+      bar.appendChild(seg);
+    });
+    line.append(el("div", row.name), bar, el("div", row.total, "total"));
+    target.appendChild(line);
+  });
+}
+
+function render() {
+  const all = AREAS.map(a => ({ area: a, gates: gatesIn(a), places: placesIn(a) }));
+  const count = (list, g) => list.filter(p => p.group === g).length;
+
+  table($("summary"), ["지역", "나들목 수", "용품", "식품·사료", "기타 서비스", "전체"],
+    all.map(x => [x.area, x.gates.length, count(x.places, "용품"), count(x.places, "식품·사료"),
+      x.places.length - count(x.places, "용품") - count(x.places, "식품·사료"), x.places.length]), 1);
+
+  $("findings").replaceChildren(...all.map(x => {
+    const goods = x.places.filter(p => p.group === "용품").map(p => p.name);
+    const food = x.places.filter(p => p.group === "식품·사료").map(p => p.name + " (" + p.category.split(" > ").slice(1).join(" > ") + ")");
+    return el("li", x.area + ": 용품점 " + (goods.length ? goods.length + "곳(" + goods.join(", ") + ")" : "검색 결과 없음") +
+      ", 식품·사료 " + (food.length ? food.length + "곳(" + food.join(", ") + ")" : "검색 결과 없음"));
+  }));
+
+  const max = Math.max(1, ...all.map(x => x.places.length));
+  bars($("chart"), all.map(x => ({
+    name: x.area, total: x.places.length + "곳",
+    segments: GROUPS.map(([g, c]) => {
+      const list = x.places.filter(p => p.group === g);
+      return { value: list.length, color: c, label: list.length, tip: x.area + " " + g + " " + list.length + "곳: " + list.map(p => p.name).join(", ") };
+    })
+  })), max);
+
+  const gates = all.flatMap(x => x.gates);
+  const gateMax = Math.max(1, ...gates.map(g => g.places.length));
+  bars($("gateChart"), gates.map(g => ({
+    name: g.name, total: g.places.length + "곳",
+    segments: GROUPS.map(([name, c]) => {
+      const list = g.places.filter(p => p.group === name);
+      return { value: list.length, color: c, label: list.length, tip: g.name + " " + name + " " + list.length + "곳: " + list.map(p => p.name).join(", ") };
+    })
+  })), gateMax);
+
+  table($("places"), ["지역", "상호", "업종 구분", "카카오 분류", "주소", "가까운 나들목", "거리(m)", "지도"],
+    all.flatMap(x => x.places.map(p => {
+      const a = el("a", "보기");
+      a.href = p.url; a.target = "_blank"; a.rel = "noopener";
+      return [x.area, p.name, p.group, p.category.split(" > ").slice(1).join(" > "), p.address, p.gate, p.distanceM, a];
+    })), 6);
+
+  drawMap();
+}
+
+function drawMap() {
+  if (!map) return;
+  layers.forEach(l => l.setMap(null));
+  layers = [];
+  info.close();
+  const bounds = new kakao.maps.LatLngBounds();
+  AREAS.forEach(area => {
+    const inView = !focusArea || focusArea === area;
+    gatesIn(area).forEach(g => {
+      const center = new kakao.maps.LatLng(g.lat, g.lng);
+      if (inView) bounds.extend(center);
+      layers.push(new kakao.maps.Circle({ map, center, radius: data.radiusM, strokeWeight: 1, strokeColor: "#1f2328", fillColor: "#1f2328", fillOpacity: 0.05 }));
+      layers.push(new kakao.maps.CustomOverlay({ map, position: center, content: el("div", g.name, "gate"), yAnchor: 2 }));
+    });
+    placesIn(area).forEach(p => {
+      const pos = new kakao.maps.LatLng(p.lat, p.lng);
+      const dot = el("div", undefined, "dot");
+      dot.style.background = colorOf(p.group);
+      dot.title = p.name;
+      dot.addEventListener("click", () => {
+        const box = el("div");
+        box.style.cssText = "padding:6px 10px;font-size:13px;white-space:nowrap";
+        box.append(el("b", p.name), el("div", p.group + ", " + p.gate + " " + p.distanceM + "m"));
+        info.setContent(box);
+        info.setPosition(pos);
+        info.open(map);
+      });
+      layers.push(new kakao.maps.CustomOverlay({ map, position: pos, content: dot, clickable: true, zIndex: 5 }));
+    });
+  });
+  map.setBounds(bounds);
+}
+
+function setup() {
+  $("meta").textContent = "조회일 " + data.queriedAt + ", " + data.source + ", 나들목 반경 " + data.radiusM + "m, 검색어 " + data.keywords.join("·");
+  [["나들목 전체 " + data.gates.length + "곳", false], ["대표 나들목 1곳씩", true]].forEach(([label, value]) => {
+    const b = el("button", label);
+    b.type = "button";
+    b.setAttribute("aria-pressed", String(repOnly === value));
+    b.addEventListener("click", () => {
+      repOnly = value;
+      [...$("scope").children].forEach(c => c.setAttribute("aria-pressed", String(c === b)));
+      render();
+    });
+    $("scope").appendChild(b);
+  });
+  GROUPS.forEach(([g, c]) => {
+    const item = el("span", g);
+    const key = el("span", undefined, "key");
+    key.style.background = c;
+    item.prepend(key);
+    $("legend").appendChild(item);
+  });
+  const popMax = Math.max(...AREAS.map(a => data.population[a].max));
+  bars($("popChart"), AREAS.map(a => {
+    const p = data.population[a];
+    return { name: a, total: p.level, segments: [{ value: p.mid, color: "#257de0", label: "", tip: a + " 한강공원 " + p.min.toLocaleString() + "~" + p.max.toLocaleString() + "명, " + p.level }] };
+  }), popMax);
+  [...$("popChart").querySelectorAll(".row")].forEach((row, i) => { row.lastChild.textContent = data.population[AREAS[i]].mid.toLocaleString(); });
+  $("popNote").textContent = "서울 실시간 도시데이터, " + data.populationAsOf + " 기준. 막대와 숫자는 추정 범위의 중간값(명)이며 공원 전체 인구입니다. 나들목 통행량이 아닙니다. " +
+    AREAS.map(a => a + " " + data.population[a].level).join(", ") + ".";
+  ["전체", ...AREAS].forEach((name, i) => {
+    const b = el("button", name + " 보기");
+    b.type = "button";
+    b.setAttribute("aria-pressed", String(i === 0));
+    b.addEventListener("click", () => {
+      focusArea = i === 0 ? null : name;
+      [...$("zoom").children].forEach(c => c.setAttribute("aria-pressed", String(c === b)));
+      drawMap();
+    });
+    $("zoom").appendChild(b);
+  });
+  render();
+}
+
+fetch("petshop.json")
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(json => {
+    data = json;
+    setup();
+    const sdk = document.createElement("script");
+    sdk.src = "https://dapi.kakao.com/v2/maps/sdk.js?appkey=" + SDK_KEY + "&autoload=false";
+    sdk.onload = () => kakao.maps.load(() => {
+      map = new kakao.maps.Map($("map"), { center: new kakao.maps.LatLng(37.53, 127.02), level: 8 });
+      map.addControl(new kakao.maps.ZoomControl(), kakao.maps.ControlPosition.RIGHT);
+      info = new kakao.maps.InfoWindow({ removable: true });
+      drawMap();
+    });
+    sdk.onerror = () => $("error").textContent = "지도를 불러오지 못했습니다. 카카오 개발자 콘솔의 카카오맵 설정과 도메인 등록을 확인해 주세요.";
+    document.head.appendChild(sdk);
+  })
+  .catch(e => { console.error(e); $("error").textContent = "petshop.json을 읽지 못했습니다. node server.js를 실행한 뒤 http://localhost:5500/petshop.html 로 접속해 주세요."; });
+</script>
+</body>
+</html>

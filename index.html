@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한강 나들목 반려견 상권</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;500;800&display=swap">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4vh; padding: 8vh 6vw;
+    background: radial-gradient(ellipse 90% 70% at 50% 45%, #15171c 0, #000 75%) #000; color: #fff;
+    font-family: "Helvetica Neue", "Noto Sans KR", "Malgun Gothic", sans-serif; text-align: center; word-break: keep-all; animation: dissolve .8s ease-out; }
+  @keyframes dissolve { from { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { body { animation: none; } }
+  h1 { margin: 0; font-size: clamp(46px, 10vw, 140px); font-weight: 800; letter-spacing: -.03em; line-height: 1.15;
+    background: linear-gradient(#fff 45%, #8a8d95); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  p { margin: 0; font-size: clamp(17px, 2.2vw, 30px); font-weight: 300; color: #9a9aa0; line-height: 1.6; }
+  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 3vh; }
+  a { display: inline-block; padding: 12px 30px; border-radius: 40px; border: 1px solid #3a3d45; background: #1d1f25; color: #fff; text-decoration: none; font-size: 18px; font-weight: 500; }
+  a.main { background: #fff; border-color: #fff; color: #000; }
+  a:focus-visible { outline: 3px solid #2f9bff; outline-offset: 3px; }
+  footer { font-size: 13px; color: #6f7278; margin-top: 4vh; }
+</style>
+</head>
+<body>
+  <h1>반려견 상권.</h1>
+  <p>여의도, 이촌, 광나루.<br>한강 나들목 반경 500m.</p>
+  <nav aria-label="자료 보기">
+    <a class="main" href="petshop-keynote.html">발표 보기</a>
+    <a href="petshop.html">상세 분석 보기</a>
+  </nav>
+  <footer>2026년 12월 21일에 조회한 카카오 지도와 서울 실시간 도시데이터를 사용했습니다. 반려인 수는 가정치입니다.</footer>
+</body>
+</html>

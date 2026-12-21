@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>반려견 상권 발표</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;500;800&display=swap">
+<style>
+  :root { --stage: #000; --white: #fff; --silver: #9a9aa0; --blue: #2f9bff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; }
+  body { background: radial-gradient(ellipse 90% 70% at 50% 45%, #15171c 0, var(--stage) 75%) var(--stage); color: var(--white);
+    font-family: "Helvetica Neue", "Noto Sans KR", "Malgun Gothic", sans-serif; text-align: center; word-break: keep-all; }
+  .slide { position: absolute; inset: 0; display: none; flex-direction: column; justify-content: safe center; align-items: center; gap: 3vh; padding: 6vh 6vw 11vh; overflow: auto; }
+  .slide.on { display: flex; animation: dissolve .6s ease-out; }
+  @keyframes dissolve { from { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .slide.on { animation: none; } }
+  h1, h2, p { margin: 0; }
+  h1 { font-size: clamp(46px, 9vw, 130px); font-weight: 800; letter-spacing: -.03em; line-height: 1.15; }
+  h2 { font-size: clamp(30px, 4.6vw, 66px); font-weight: 800; letter-spacing: -.02em; line-height: 1.25; }
+  p { font-size: clamp(16px, 2vw, 28px); font-weight: 300; color: var(--silver); line-height: 1.6; max-width: 34em; }
+  .huge { font-size: min(42vh, 36vw); font-weight: 800; line-height: 1; background: linear-gradient(#fff 35%, #70737b); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 .05em; }
+  .columns { display: flex; align-items: flex-end; justify-content: center; gap: 7vw; }
+  .col { display: flex; flex-direction: column; align-items: center; width: min(20vw, 190px); }
+  .col strong { font-size: clamp(24px, 4.2vw, 60px); font-weight: 800; white-space: nowrap; }
+  .col .bar { width: 100%; border-radius: 6px 6px 0 0; background: linear-gradient(#7cc4ff, var(--blue) 30%, #0a4f9e); -webkit-box-reflect: below 2px linear-gradient(transparent 65%, rgba(255,255,255,.22)); }
+  .col span { font-size: clamp(17px, 2vw, 28px); margin-top: 30px; }
+  .names { display: flex; flex-wrap: wrap; justify-content: center; gap: 5vw; }
+  .names div { min-width: 200px; }
+  .names h3 { font-size: clamp(22px, 2.6vw, 38px); margin: 0 0 12px; color: var(--blue); }
+  .names p { color: var(--white); }
+  #map { width: min(1100px, 100%); height: 60vh; flex: none; background: #222; border-radius: 12px; color: #000; text-align: left; }
+  button { font: inherit; font-size: 14px; color: var(--white); background: #1d1f25; border: 1px solid #3a3d45; border-radius: 20px; padding: 6px 16px; cursor: pointer; }
+  button[aria-pressed="true"] { background: var(--white); color: #000; }
+  button:focus-visible { outline: 2px solid var(--blue); }
+  .filters { display: flex; gap: 8px; }
+  .dot { width: 16px; height: 16px; border-radius: 50%; background: var(--blue); border: 3px solid #fff; box-shadow: 0 0 6px rgba(0,0,0,.6); }
+  .label { background: #000; color: #fff; font-size: 12px; padding: 3px 8px; border-radius: 10px; white-space: nowrap; }
+  nav { position: fixed; bottom: 2.5vh; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 14px; font-size: 13px; color: var(--silver); z-index: 10; }
+</style>
+</head>
+<body>
+<main id="deck"></main>
+<nav aria-label="슬라이드 이동">
+  <button type="button" id="prev">이전</button>
+  <span id="count" aria-live="polite"></span>
+  <button type="button" id="next">다음</button>
+</nav>
+
+<script>
+const SDK_KEY = "8fcbb7b6b364c38e38e9c447c5ce1db2";
+const AREAS = ["여의도", "이촌", "광나루"];
+const $ = id => document.getElementById(id);
+const el = (tag, text, className) => {
+  const n = document.createElement(tag);
+  if (text !== undefined) n.textContent = text;
+  if (className) n.className = className;
+  return n;
+};
+
+let crowd, data, slides = [], current = 0, mapSlide = -1, map = null, focusArea = null, layers = [];
+
+const placesIn = area => {
+  const m = new Map();
+  data.gates.filter(g => g.area === area).forEach(g => g.places.forEach(p => m.set(p.id, p)));
+  return [...m.values()];
+};
+const countOf = (area, group) => placesIn(area).filter(p => !group || p.group === group).length;
+
+function slide(...children) {
+  const s = el("section", undefined, "slide");
+  s.append(...children);
+  $("deck").appendChild(s);
+  slides.push(s);
+  return s;
+}
+
+function columns(values, format) {
+  const wrap = el("div", undefined, "columns");
+  const max = Math.max(1, ...values);
+  values.forEach((v, i) => {
+    const col = el("div", undefined, "col");
+    const bar = el("div", undefined, "bar");
+    bar.style.height = (v / max * 28) + "vh";
+    if (!v) bar.style.height = "3px";
+    col.append(el("strong", format(v)), bar, el("span", AREAS[i]));
+    wrap.appendChild(col);
+  });
+  return wrap;
+}
+
+function build() {
+  const sum = group => AREAS.reduce((a, area) => a + countOf(area, group), 0);
+  const goods = AREAS.map(a => countOf(a, "용품"));
+  const food = AREAS.flatMap(a => placesIn(a).filter(p => p.group === "식품·사료"));
+  const retailFood = food.filter(p => !p.category.includes("제조업")).length;
+
+  slide(el("h1", "반려견 상권."), el("p", "여의도, 이촌, 광나루. 한강 나들목 반경 500m."));
+  slide(el("div", String(sum("용품")), "huge"), el("h2", "반려동물 용품점."), el("p", "나들목 " + data.gates.length + "곳 주변에서 카카오 지도 검색으로 찾은 전부입니다."));
+  slide(el("div", String(retailFood), "huge"), el("h2", "확인된 식품 매장."), el("p", "사료로 분류된 " + food.length + "곳(" + food.map(p => p.name).join(", ") + ")은 제조업입니다."));
+  slide(el("h2", "용품점은 이촌이 가장 많습니다."), columns(goods, v => v + "곳"));
+  slide(el("h2", "남은 반려 장소 전부."), columns(AREAS.map(a => countOf(a)), v => v + "곳"), el("p", "병원, 미용, 분양, 훈련소, 놀이터, 호텔 등을 제외한 수입니다."));
+  slide(el("h2", "공원에 있는 사람."), columns(AREAS.map(a => data.population[a].mid), v => v.toLocaleString()), el("p", data.populationAsOf + " 추정 범위의 중간값(명). 나들목 통행량이 아니라 공원 전체 인구입니다."));
+
+  const dogs = AREAS.map(a => crowd.items.find(i => i.area === a + "한강공원").dogCompanionEstimate);
+  const rate = Math.round(crowd.dogEstimate.assumedCompanionRate * 100);
+  slide(el("h2", "그중 반려인은."), columns(dogs, v => "약 " + v.toLocaleString() + "명"),
+    el("p", "측정값이 아닌 가정치입니다. 방문객의 " + rate + "%가 반려견과 함께 온다고 가정하고, 자치구별 반려견 등록 비율(2024년 3월, 없는 곳은 서울 평균)을 반영했습니다."));
+
+  const names = el("div", undefined, "names");
+  AREAS.forEach(a => {
+    const box = el("div");
+    box.appendChild(el("h3", a));
+    placesIn(a).forEach(p => box.appendChild(el("p", p.name)));
+    names.appendChild(box);
+  });
+  slide(el("h2", "이름으로 보면."), names);
+
+  const filters = el("div", undefined, "filters");
+  ["전체", ...AREAS].forEach((name, i) => {
+    const b = el("button", name);
+    b.type = "button";
+    b.setAttribute("aria-pressed", String(i === 0));
+    b.addEventListener("click", () => {
+      focusArea = i === 0 ? null : name;
+      [...filters.children].forEach(c => c.setAttribute("aria-pressed", String(c === b)));
+      drawMap();
+    });
+    filters.appendChild(b);
+  });
+  const box = el("div");
+  box.id = "map";
+  slide(el("h2", "어디에 있을까."), filters, box);
+  mapSlide = slides.length - 1;
+
+  slide(el("p", "한 가지 더."), el("h2", "0곳은 없다는 뜻이 아닙니다."), el("p", "지도에 등록되어 검색된 곳만 셌습니다. 마트, 편의점, 온라인 판매는 빠졌습니다. 결정하기 전에 현장을 걸어 보세요."));
+}
+
+function drawMap() {
+  if (!map) return;
+  layers.forEach(l => l.setMap(null));
+  layers = [];
+  const bounds = new kakao.maps.LatLngBounds();
+  data.gates.filter(g => !focusArea || g.area === focusArea).forEach(g => {
+    const center = new kakao.maps.LatLng(g.lat, g.lng);
+    bounds.extend(center);
+    layers.push(new kakao.maps.Circle({ map, center, radius: data.radiusM, strokeWeight: 2, strokeColor: "#000", fillColor: "#000", fillOpacity: 0.08 }));
+    layers.push(new kakao.maps.CustomOverlay({ map, position: center, content: el("div", g.name, "label"), yAnchor: 2 }));
+    g.places.forEach(p => {
+      const dot = el("div", undefined, "dot");
+      dot.title = p.name + " (" + p.group + ")";
+      layers.push(new kakao.maps.CustomOverlay({ map, position: new kakao.maps.LatLng(p.lat, p.lng), content: dot, zIndex: 5 }));
+    });
+  });
+  map.setBounds(bounds);
+}
+
+function loadMap() {
+  if (map || document.getElementById("sdk")) { if (map) { map.relayout(); drawMap(); } return; }
+  const sdk = document.createElement("script");
+  sdk.id = "sdk";
+  sdk.src = "https://dapi.kakao.com/v2/maps/sdk.js?appkey=" + SDK_KEY + "&autoload=false";
+  sdk.onload = () => kakao.maps.load(() => {
+    map = new kakao.maps.Map($("map"), { center: new kakao.maps.LatLng(37.53, 127.02), level: 8 });
+    drawMap();
+  });
+  sdk.onerror = () => $("map").textContent = "지도를 불러오지 못했습니다. 카카오맵 설정과 도메인 등록을 확인해 주세요.";
+  document.head.appendChild(sdk);
+}
+
+function show(i) {
+  current = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((s, n) => s.classList.toggle("on", n === current));
+  $("count").textContent = (current + 1) + " / " + slides.length;
+  history.replaceState(null, "", "#" + (current + 1));
+  if (current === mapSlide) loadMap();
+}
+
+$("prev").addEventListener("click", () => show(current - 1));
+$("next").addEventListener("click", () => show(current + 1));
+$("deck").addEventListener("click", e => { if (!e.target.closest("button, #map")) show(current + 1); });
+addEventListener("keydown", e => {
+  if (e.target.closest("button") && (e.key === " " || e.key === "Enter")) return;
+  if (["ArrowRight", "PageDown", " ", "Enter"].includes(e.key)) { e.preventDefault(); show(current + 1); }
+  if (["ArrowLeft", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); show(current - 1); }
+});
+
+const load = file => fetch(file).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+Promise.all([load("petshop.json"), load("crowd.json")])
+  .then(([pet, people]) => { data = pet; crowd = people; build(); show((parseInt(location.hash.slice(1), 10) || 1) - 1); })
+  .catch(e => { console.error(e); $("deck").textContent = "petshop.json 또는 crowd.json을 읽지 못했습니다. node server.js를 실행한 뒤 http://localhost:5500/petshop-keynote.html 로 접속해 주세요."; });
+</script>
+</body>
+</html>

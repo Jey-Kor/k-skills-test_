@@ -1,0 +1,8 @@
+# 공개할 파일만 올린다
+*
+!.gitignore
+!index.html
+!petshop-keynote.html
+!petshop.html
+!petshop.json
+!crowd.json

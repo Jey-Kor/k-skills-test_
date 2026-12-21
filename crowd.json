@@ -1,0 +1,260 @@
+{
+  "source": "서울 실시간 도시데이터 (k-skill-proxy /v1/seoul-density/citydata)",
+  "queriedAt": "2026-12-21 16:26",
+  "asOf": "2026-12-21 15:55",
+  "unit": "명",
+  "note": "통신 신호 기반 추정치. 한강공원 전체 인구이며 나들목 단위 자료가 아님.",
+  "count": 11,
+  "total": {
+    "populationMin": 14400,
+    "populationMax": 19100
+  },
+  "items": [
+    {
+      "area": "여의도한강공원",
+      "congestionLevel": "보통",
+      "populationMin": 3000,
+      "populationMax": 3500,
+      "message": "사람이 몰려있을 수 있지만 크게 붐비지는 않아요. 도보 이동에 큰 제약이 없어요.",
+      "latitude": 37.52638860108943,
+      "longitude": 126.93512931714196,
+      "placeName": "여의도한강공원",
+      "placeUrl": "http://place.map.kakao.com/10952963",
+      "populationMid": 3250,
+      "dogCompanionEstimate": 189,
+      "registrationRatioPercent": 12.4,
+      "ratioIsSeoulAverage": false,
+      "nearestStation": {
+        "name": "여의나루역 5호선",
+        "straightDistanceM": 207
+      }
+    },
+    {
+      "area": "이촌한강공원",
+      "congestionLevel": "여유",
+      "populationMin": 2000,
+      "populationMax": 2500,
+      "message": "사람이 몰려있을 가능성이 낮고 붐빔은 거의 느껴지지 않아요. 도보 이동이 자유로워요.",
+      "latitude": 37.5172404421072,
+      "longitude": 126.970526590861,
+      "placeName": "이촌한강공원",
+      "placeUrl": "http://place.map.kakao.com/8625698",
+      "populationMid": 2250,
+      "dogCompanionEstimate": 209,
+      "registrationRatioPercent": 19.8,
+      "ratioIsSeoulAverage": false,
+      "nearestStation": {
+        "name": "이촌역 경의중앙선",
+        "straightDistanceM": 632
+      }
+    },
+    {
+      "area": "광나루한강공원",
+      "congestionLevel": "여유",
+      "populationMin": 2000,
+      "populationMax": 2500,
+      "message": "사람이 몰려있을 가능성이 낮고 붐빔은 거의 느껴지지 않아요. 도보 이동이 자유로워요.",
+      "latitude": 37.54413379806722,
+      "longitude": 127.1183161576554,
+      "placeName": "광나루한강공원",
+      "placeUrl": "http://place.map.kakao.com/17384968",
+      "populationMid": 2250,
+      "dogCompanionEstimate": 158,
+      "registrationRatioPercent": 14.9,
+      "ratioIsSeoulAverage": true,
+      "nearestStation": {
+        "name": "천호역 5호선",
+        "straightDistanceM": 796
+      }
+    },
+    {
+      "area": "반포한강공원",
+      "congestionLevel": "여유",
+      "populationMin": 1500,
+      "populationMax": 2000,
+      "message": "사람이 몰려있을 가능성이 낮고 붐빔은 거의 느껴지지 않아요. 도보 이동이 자유로워요.",
+      "latitude": 37.51081992690844,
+      "longitude": 126.99716104081192,
+      "placeName": "반포한강공원",
+      "placeUrl": "http://place.map.kakao.com/8142957",
+      "populationMid": 1750,
+      "dogCompanionEstimate": 123,
+      "registrationRatioPercent": 14.9,
+      "ratioIsSeoulAverage": true,
+      "nearestStation": {
+        "name": "신반포역 9호선",
+        "straightDistanceM": 816
+      }
+    },
+    {
+      "area": "뚝섬한강공원",
+      "congestionLevel": "여유",
+      "populationMin": 1500,
+      "populationMax": 2000,
+      "message": "사람이 몰려있을 가능성이 낮고 붐빔은 거의 느껴지지 않아요. 도보 이동이 자유로워요.",
+      "latitude": 37.5292974433415,
+      "longitude": 127.06892112991,
+      "placeName": "뚝섬한강공원",
+      "placeUrl": "http://place.map.kakao.com/8136085",
+      "populationMid": 1750,
+      "dogCompanionEstimate": 123,
+      "registrationRatioPercent": 14.9,
+      "ratioIsSeoulAverage": true,
+      "nearestStation": {
+        "name": "자양역 7호선",
+        "straightDistanceM": 313
+      }
+    },
+    {
+      "area": "난지한강공원",
+      "congestionLevel": "여유",
+      "populationMin": 1000,
+      "populationMax": 1500,
+      "message": "사람이 몰려있을 가능성이 낮고 붐빔은 거의 느껴지지 않아요. 도보 이동이 자유로워요.",
+      "latitude": 37.5670399093241,
+      "longitude": 126.875607758973,
+      "placeName": "난지한강공원",
+      "placeUrl": "http://place.map.kakao.com/8126938",
+      "populationMid": 1250,
+      "dogCompanionEstimate": 88,
+      "registrationRatioPercent": 14.9,
+      "ratioIsSeoulAverage": true,
+      "nearestStation": {
+        "name": "증미역 9호선",
+        "straightDistanceM": 1651
+      }
+    },
+    {
+      "area": "망원한강공원",
+      "congestionLevel": "여유",
+      "populationMin": 1000,
+      "populationMax": 1500,
+      "message": "사람이 몰려있을 가능성이 낮고 붐빔은 거의 느껴지지 않아요. 도보 이동이 자유로워요.",
+      "latitude": 37.5517245459018,
+      "longitude": 126.900027640945,
+      "placeName": "망원한강공원",
+      "placeUrl": "http://place.map.kakao.com/8126939",
+      "populationMid": 1250,
+      "dogCompanionEstimate": 88,
+      "registrationRatioPercent": 14.9,
+      "ratioIsSeoulAverage": true,
+      "nearestStation": {
+        "name": "망원역 6호선",
+        "straightDistanceM": 1012
+      }
+    },
+    {
+      "area": "잠원한강공원",
+      "congestionLevel": "여유",
+      "populationMin": 1000,
+      "populationMax": 1500,
+      "message": "사람이 몰려있을 가능성이 낮고 붐빔은 거의 느껴지지 않아요. 도보 이동이 자유로워요.",
+      "latitude": 37.5273338139916,
+      "longitude": 127.019046713623,
+      "placeName": "잠원한강공원",
+      "placeUrl": "http://place.map.kakao.com/17384905",
+      "populationMid": 1250,
+      "dogCompanionEstimate": 110,
+      "registrationRatioPercent": 18.7,
+      "ratioIsSeoulAverage": false,
+      "nearestStation": {
+        "name": "압구정역 3호선",
+        "straightDistanceM": 841
+      }
+    },
+    {
+      "area": "잠실한강공원",
+      "congestionLevel": "여유",
+      "populationMin": 1000,
+      "populationMax": 1500,
+      "message": "사람이 몰려있을 가능성이 낮고 붐빔은 거의 느껴지지 않아요. 도보 이동이 자유로워요.",
+      "latitude": 37.5177992564873,
+      "longitude": 127.082357837214,
+      "placeName": "잠실한강공원",
+      "placeUrl": "http://place.map.kakao.com/10952965",
+      "populationMid": 1250,
+      "dogCompanionEstimate": 88,
+      "registrationRatioPercent": 14.9,
+      "ratioIsSeoulAverage": true,
+      "nearestStation": {
+        "name": "잠실새내역 2호선",
+        "straightDistanceM": 769
+      }
+    },
+    {
+      "area": "양화한강공원",
+      "congestionLevel": "여유",
+      "populationMin": 400,
+      "populationMax": 500,
+      "message": "사람이 몰려있을 가능성이 낮고 붐빔은 거의 느껴지지 않아요. 도보 이동이 자유로워요.",
+      "latitude": 37.5378083426973,
+      "longitude": 126.90293825104,
+      "placeName": "양화한강공원",
+      "placeUrl": "http://place.map.kakao.com/8143124",
+      "populationMid": 450,
+      "dogCompanionEstimate": 26,
+      "registrationRatioPercent": 12.4,
+      "ratioIsSeoulAverage": false,
+      "nearestStation": {
+        "name": "당산역 2호선",
+        "straightDistanceM": 336
+      }
+    },
+    {
+      "area": "강서한강공원",
+      "congestionLevel": "여유",
+      "populationMin": 0,
+      "populationMax": 100,
+      "message": "사람이 몰려있을 가능성이 낮고 붐빔은 거의 느껴지지 않아요. 도보 이동이 자유로워요.",
+      "latitude": 37.58837414475718,
+      "longitude": 126.81312520288417,
+      "placeName": "강서한강공원",
+      "placeUrl": "http://place.map.kakao.com/8631818",
+      "populationMid": 50,
+      "dogCompanionEstimate": 4,
+      "registrationRatioPercent": 14.9,
+      "ratioIsSeoulAverage": true,
+      "nearestStation": {
+        "name": "방화역 5호선",
+        "straightDistanceM": 1195
+      }
+    }
+  ],
+  "coordinateSource": "Kakao Local keyword search (공원 대표 좌표)",
+  "dogEstimate": {
+    "total": 1206,
+    "assumedCompanionRate": 0.07,
+    "formula": "populationMid × 0.07 × (registrationRatioPercent / 14.9)",
+    "ratioBasis": "2024년 3월 가구 수 대비 등록 반려견 수, 확인 안 된 곳은 서울 평균",
+    "note": "동반 비율 7%는 근거 자료가 없는 가정이며 측정값이 아님"
+  },
+  "walkPicks": {
+    "criterion": "공원 대표 좌표에서 가장 가까운 지하철역까지의 직선거리가 짧은 순",
+    "areas": [
+      {
+        "area": "여의도한강공원",
+        "station": "여의나루역 5호선",
+        "straightDistanceM": 207,
+        "congestionLevel": "보통",
+        "populationMid": 3250,
+        "dogCompanionEstimate": 189
+      },
+      {
+        "area": "뚝섬한강공원",
+        "station": "자양역 7호선",
+        "straightDistanceM": 313,
+        "congestionLevel": "여유",
+        "populationMid": 1750,
+        "dogCompanionEstimate": 123
+      },
+      {
+        "area": "양화한강공원",
+        "station": "당산역 2호선",
+        "straightDistanceM": 336,
+        "congestionLevel": "여유",
+        "populationMid": 450,
+        "dogCompanionEstimate": 26
+      }
+    ]
+  }
+}
