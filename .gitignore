@@ -1,8 +1,37 @@
-# 공개할 파일만 올린다
+# 기본: 모두 막고, 아래에 적은 파일만 올린다
 *
-!.gitignore
-!index.html
-!petshop-keynote.html
-!petshop.html
-!petshop.json
-!crowd.json
+!/.gitignore
+!/index.html
+!/petshop-keynote.html
+!/petshop.html
+!/petshop.json
+!/crowd.json
+
+# 항상 막기: 위에서 폴더를 허용하더라도 올라가지 않는다. 이 부분은 맨 아래에 둔다.
+# API 키, 비밀번호
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.p12
+*.pfx
+*credential*
+*secret*
+# 개인 설정
+.mcp.json
+.claude/
+.agents/
+.vscode/
+# 설치 파일, 임시 파일
+node_modules/
+.python/
+.venv/
+__pycache__/
+.hyperframes/
+*.log
+# 권리가 다른 곳에 있는 영화 사진, 블로그 사진
+/movie-lab/film/assets/*.jpg
+/movie-lab/film/assets/detail/
+/movie-lab/banner/*.png
+/images/
