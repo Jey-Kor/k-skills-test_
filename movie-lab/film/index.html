@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko" data-composition-variables='[{"id":"name","type":"string","label":"감독","default":"조셉 코신스키"},{"id":"closing","type":"string","label":"마지막 제목","default":"기사회생한 감독"}]'>
+<head><meta charset="utf-8"><title>기사회생한 감독 오프닝</title><script src="assets/gsap.min.js"></script>
+<!--FILM-CSS--><style>
+@font-face{font-family:"SUIT Variable";src:url("assets/fonts/SUIT-Variable.woff2") format("woff2");font-weight:100 900}
+@font-face{font-family:"Saira Variable";src:url("assets/fonts/Saira.woff2") format("woff2");font-weight:100 900;font-stretch:50% 125%}
+#film{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:#F1F5F7;color:#0E1B26;font-family:"SUIT Variable",sans-serif;word-break:keep-all}
+#film .clip{position:absolute;inset:0}
+#film .shot,#film .shot img,#film .shade{position:absolute;inset:0;width:100%;height:100%}
+#film .shot img{object-fit:cover}
+#film .shade{background:linear-gradient(75deg,rgba(4,12,18,.86),rgba(4,12,18,.35) 48%,rgba(4,12,18,0) 75%)}
+#film p{margin:0;position:absolute;left:150px;white-space:nowrap}
+#film .big{font-weight:800;font-size:190px;letter-spacing:-.045em;line-height:1.1}
+#film .mid{font-weight:700;font-size:84px;letter-spacing:-.03em;line-height:1.25}
+#film .num{font-family:"Saira Variable","SUIT Variable",sans-serif;font-stretch:125%;font-weight:600;font-size:236px;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+#film .num small{font:700 96px "SUIT Variable",sans-serif;letter-spacing:0;margin-left:18px}
+#film .light{color:#fff}
+#film #f-line{position:absolute;left:-60px;top:537px;width:2040px;height:6px;background:#0E1B26}
+#film #f-strip{position:absolute;left:0;top:0;width:10px;height:1080px;background:#FF5B2E}
+</style><!--/FILM-CSS-->
+</head>
+<body style="margin:0">
+<!--FILM-HTML--><div id="film" data-composition-id="opening" data-start="0" data-duration="15" data-width="1920" data-height="1080">
+<div class="clip" id="f-intro" data-start="0" data-duration="2.7" data-track-index="0"><p class="mid" id="f-who" style="top:350px">할리우드 감독 한 사람</p><p class="big" id="f-name" style="top:470px" data-var-text="name">조셉 코신스키</p></div>
+<div class="clip" id="f-fire" data-start="2" data-duration="3.7" data-track-index="1"><div class="shot" id="f-fire-shot"><img src="assets/fire-line.jpg" alt=""><div class="shade"></div><p class="mid light" id="f-fire-title" style="top:590px">2018년 온리 더 브레이브</p><p class="num light" id="f-fire-num" style="top:710px">42,780<small>명</small></p></div></div>
+<div class="clip" id="f-gap" data-start="5.55" data-duration="2.2" data-track-index="0"><div id="f-line"></div><p class="mid" id="f-gap-text" style="top:360px">4년 뒤, 다음 장편</p></div>
+<div class="clip" id="f-sky" data-start="7.2" data-duration="7.8" data-track-index="1"><div class="shot" id="f-sky-shot"><img src="assets/sky-cockpit.jpg" alt=""><div class="shade"></div>
+<div id="f-sky-copy"><p class="mid light" style="top:590px">2022년 탑건: 매버릭</p><p class="num light" style="top:710px"><span id="f-sky-num">8,168,984</span><small>명</small></p></div>
+<p class="mid light" id="f-scale" style="top:690px">화면 전체가 817만 명이라면<br>왼쪽 붉은 선이 4만 명입니다</p>
+<p class="big light" id="f-close" style="top:660px" data-var-text="closing">기사회생한 감독</p><div id="f-strip"></div></div></div>
+</div><!--/FILM-HTML-->
+<!--FILM-JS--><script>
+(() => {
+  const tl = gsap.timeline({ paused: true }), n = { v: 0 }, num = document.getElementById("f-sky-num");
+  const flat = "polygon(0% 50%,100% 50%,100% 50%,0% 50%)", tilt = "polygon(0% 68.9%,100% 31.1%,100% 31.1%,0% 68.9%)", full = "polygon(0% 0%,100% 0%,100% 100%,0% 100%)";
+  tl.fromTo("#f-who", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3 }, 0.1)
+    .fromTo("#f-name", { clipPath: "inset(-10% 100% -10% 0%)" }, { clipPath: "inset(-10% -2% -10% 0%)", duration: 0.8, ease: "expo.out" }, 0.35)
+    .fromTo("#f-fire-shot", { clipPath: flat }, { clipPath: full, duration: 0.6, ease: "power3.inOut" }, 2)
+    .fromTo("#f-fire-shot img", { scale: 1.12 }, { scale: 1, duration: 3.2, ease: "power2.out" }, 2)
+    .fromTo("#f-fire-title", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, 2.6)
+    .fromTo("#f-fire-num", { clipPath: "inset(100% 0% 0% 0%)", y: 60 }, { clipPath: "inset(-5% 0% -5% 0%)", y: 0, duration: 0.55, ease: "expo.out" }, 2.85)
+    .to("#f-fire-shot", { clipPath: flat, duration: 0.4, ease: "power3.in" }, 5.25)
+    .fromTo("#f-line", { scaleX: 1, rotation: 0 }, { rotation: -11.98, scaleX: 1.05, duration: 0.6, ease: "power3.inOut" }, 6.6)
+    .fromTo("#f-gap-text", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 5.75)
+    .to("#f-gap-text", { opacity: 0, filter: "blur(8px)", duration: 0.2 }, 6.65)
+    .fromTo("#f-sky-shot", { clipPath: tilt }, { clipPath: full, duration: 0.55, ease: "power3.inOut" }, 7.2)
+    .fromTo("#f-sky-shot img", { scale: 1.3 }, { scale: 1.02, duration: 1.6, ease: "expo.out" }, 7.2)
+    .fromTo("#f-sky-copy", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 7.65)
+    .fromTo(n, { v: 42780 }, { v: 8168984, duration: 1.5, ease: "power3.inOut", onUpdate: () => { num.textContent = Math.round(n.v).toLocaleString("en-US"); } }, 7.75)
+    .to("#f-sky-copy", { opacity: 0, filter: "blur(8px)", duration: 0.2 }, 10.4)
+    .fromTo("#f-strip", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.5, ease: "expo.out" }, 10.6)
+    .fromTo("#f-scale", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, 10.7)
+    .to("#f-scale", { opacity: 0, duration: 0.2 }, 12.5)
+    .fromTo("#f-close", { clipPath: "inset(-10% 100% -10% 0%)" }, { clipPath: "inset(-10% -2% -10% 0%)", duration: 0.7, ease: "expo.out" }, 12.7)
+    .set({}, {}, 15);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["opening"] = tl;
+})();
+</script><!--/FILM-JS-->
+</body></html>

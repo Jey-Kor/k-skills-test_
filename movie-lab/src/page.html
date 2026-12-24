@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>기사회생한 감독, 조셉 코신스키</title>
+{{FILM_CSS}}
+<style>
+@property --h{syntax:"<percentage>";inherits:false;initial-value:0%}
+:root{--ground:#F1F5F7;--ink:#0E1B26;--soft:#4F606C;--rule:#C9D4DB;--fire:#C23A14;--sky:#0B6F7E;--num:"Saira Variable","SUIT Variable",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.75 "SUIT Variable",sans-serif;word-break:keep-all;overflow-wrap:break-word}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+section{padding:112px 0 0}
+h1,h2,h3{margin:0;letter-spacing:-.035em;line-height:1.22;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,76px);font-weight:800}
+h2{font-size:clamp(29px,3.7vw,46px);font-weight:800}
+h3{font-size:22px;font-weight:750}
+p{margin:0}.lead{font-size:19px;color:var(--soft);max-width:38em;margin-top:18px}
+.fine{font-size:14.5px;color:var(--soft);line-height:1.65;max-width:52em}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid #1C7ED6;outline-offset:3px}
+.fire{color:var(--fire)}.sky{color:var(--sky)}
+
+.film{position:relative;overflow:hidden;aspect-ratio:16/9;max-height:86vh;width:100%;background:var(--ground)}
+.film #film{transform-origin:0 0}
+.ctrl{display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule)}
+.ctrl button{background:var(--ink);color:#fff;border:0;padding:9px 18px;font-weight:700;font-size:15px;clip-path:polygon(0 0,100% 0,100% 62%,calc(100% - 12px) 100%,0 100%)}
+.ctrl button{flex:none;min-width:7.2em}.ctrl button:focus-visible:focus-visible{clip-path:none}
+.ctrl input{flex:1;accent-color:var(--ink);min-width:0}
+.opening{display:grid;grid-template-columns:1.25fr 1fr;gap:28px 64px;align-items:end;padding-top:64px}
+.opening .lead{margin:0}
+
+.path{margin-top:40px}.path svg{display:block;width:100%;height:auto;overflow:visible}
+.path text{font-family:"SUIT Variable",sans-serif;fill:var(--ink)}.path .n{font-family:var(--num);font-stretch:112%;font-weight:600}
+.path g[role=button]{cursor:pointer;transition:opacity .35s}.path g.wait{opacity:0}.path .leg{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset .8s cubic-bezier(.45,0,.2,1)}.path .leg.wait{stroke-dashoffset:1;transition:none}.path g[role=button]:focus-visible{outline:none}.path g:focus-visible circle.ring{stroke:#1C7ED6;stroke-width:3}
+.sheet{display:grid;grid-template-columns:150px 1fr;gap:32px;margin-top:28px;padding-top:28px;border-top:1px solid var(--rule);align-items:start}
+.sheet img{width:100%;display:block;aspect-ratio:2/3;object-fit:cover}.sheet dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px 28px;margin:18px 0 0}
+dt{font-size:14px;color:var(--soft)}dd{margin:0;font:600 24px/1.3 var(--num);font-variant-numeric:tabular-nums}dd.t{font:700 18px/1.5 "SUIT Variable"}
+
+.race{margin-top:36px}.screen{position:relative}
+.snd{position:absolute;right:14px;bottom:14px;width:46px;height:46px;border:0;border-radius:50%;background:rgba(14,27,38,.82);color:#fff;display:grid;place-items:center;padding:0}.snd svg{width:25px}
+.split3{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:36px}
+.split3>div{padding:4px 28px;border-left:1px solid var(--rule)}.split3>div:first-child{padding-left:0;border:0}
+.split3 b{display:block;font:600 clamp(28px,3.4vw,42px)/1.25 var(--num);font-variant-numeric:tabular-nums}.split3 b i{font:700 .5em "SUIT Variable";margin-left:2px}
+
+.crew{display:flex;flex-wrap:wrap;gap:8px 40px;margin:30px 0 0;padding:0;list-style:none}.crew li{font-size:21px;font-weight:750;letter-spacing:-.02em}.crew span{display:block;font-size:14px;font-weight:500;color:var(--soft);letter-spacing:0}
+
+.spoil{margin-top:28px;color:#C8102E;font-weight:800;font-size:18px}.vs{padding-top:76px}.vs+.vs{margin-top:76px;border-top:1px solid var(--rule)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;margin-top:24px}.duo>div{padding-top:14px;border-top:3px solid var(--fire)}.duo>div+div{border-color:var(--sky)}
+.duo h4{margin:0 0 6px;font-size:16px;font-weight:750;color:var(--fire)}.duo>div+div h4{color:var(--sky)}.duo strong{display:block;font-size:21px;line-height:1.45;letter-spacing:-.02em;margin-bottom:6px}
+.ask{margin-top:28px;font-size:20px;font-weight:700;line-height:1.55;letter-spacing:-.02em;max-width:36em}
+.seam{position:relative;aspect-ratio:21/9;margin-top:28px;overflow:hidden;background:#0E1B26}.seam img{position:absolute;top:0;height:100%;width:58%;object-fit:cover}
+.seam img:first-child{left:0;clip-path:polygon(0 0,100% 0,76% 100%,0 100%)}.seam img:last-child{object-position:30% 50%;right:0;clip-path:polygon(24.6% 0,100% 0,100% 100%,.6% 100%)}
+.steps{list-style:none;margin:28px 0 0;padding:0}.steps li{display:grid;grid-template-columns:1fr 96px 1fr;gap:28px;padding:16px 0;border-top:1px solid var(--rule);align-items:start}
+.steps b{text-align:center;font-size:15px;color:var(--soft);font-weight:700}.steps li p:first-child{border-left:3px solid var(--fire);padding-left:16px}.steps li p:last-child{border-left:3px solid var(--sky);padding-left:16px}
+
+.think{list-style:none;margin:36px 0 0;padding:0}.think li{display:grid;grid-template-columns:1fr 1.25fr;gap:12px 56px;padding:30px 0;border-top:1px solid var(--rule);align-items:baseline}.think p{color:var(--soft)}.think strong{font-size:clamp(21px,2.3vw,28px);line-height:1.4;font-weight:750;letter-spacing:-.025em}
+details{margin-top:56px;max-width:44em}summary{cursor:pointer;font-weight:750;font-size:21px}details p{margin-top:14px;color:var(--soft)}
+footer{padding:56px 0 72px}footer p+p{margin-top:10px}a{color:inherit;text-underline-offset:3px}
+@media(max-width:800px){section{padding-top:80px}.opening,.think li{grid-template-columns:1fr}.opening{padding-top:36px}.path{overflow-x:auto;margin-inline:-20px;padding:0 20px}.path svg{min-width:680px}.split3{grid-template-columns:1fr;gap:20px}.split3>div{padding:0;border:0}}
+@media(max-width:600px){body{font-size:16px}.duo{grid-template-columns:1fr;gap:26px}.seam{aspect-ratio:4/3}.sheet{grid-template-columns:88px 1fr;gap:18px}.sheet dl{grid-template-columns:1fr 1fr}.steps li{grid-template-columns:1fr 1fr;gap:8px 18px}.steps b{grid-column:1/-1;grid-row:1;text-align:left}.steps li p{font-size:15px;line-height:1.6}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+<div class="film" id="stage" role="img" aria-label="오프닝 영상. 조셉 코신스키의 온리 더 브레이브는 한국 관객 42,780명, 4년 뒤 다음 장편 탑건: 매버릭은 8,168,984명을 모았다.">{{FILM_HTML}}</div>
+<div class="wrap"><div class="ctrl"><button id="play" type="button">멈추기</button><input id="seek" type="range" min="0" max="15" step="0.01" value="0" aria-label="오프닝 영상 위치"></div>
+<div class="opening"><h1>기사회생한 감독, 조셉 코신스키</h1><p class="lead">한 영화는 한국에서 약 4만 명이 봤고, 그다음 극장 장편은 약 817만 명이 봤습니다. 감독은 그대로였습니다. 그렇다면 무엇이 달랐을까요?</p></div></div>
+</header>
+<main>
+<section><div class="wrap"><h2>바닥을 찍고 솟아오른 기록</h2>
+<div class="path" id="path"></div><div class="sheet" id="sheet" aria-live="polite"></div></div></section>
+
+<section><div class="wrap"><h2>같은 눈금 위에 세우면</h2>
+<div class="race" id="race"></div>
+<div class="split3" id="gap"></div></div></section>
+
+<section id="compare"><div class="wrap"><h2>먼저, 바뀌지 않은 것</h2><p class="lead">두 영화의 제작진 명단을 대조하면 핵심 인물이 여럿 겹칩니다. 목숨이 걸린 일을 하는 팀, 베테랑과 신참이라는 뼈대도 닮았습니다.</p>
+<ul class="crew"><li><span>감독</span>조셉 코신스키</li><li><span>촬영</span>클라우디오 미란다</li><li><span>각본 참여</span>에릭 워렌 싱어</li><li><span>배우</span>마일스 텔러</li><li><span>배우</span>제니퍼 코넬리</li></ul>
+<p class="spoil">여기부터는 두 영화의 결말이 나옵니다.</p>
+
+<article class="vs"><h3>장르</h3><div class="duo"><div><h4>온리 더 브레이브</h4><strong>실화를 다룬 드라마</strong><p>드라마로 분류합니다. 산불은 볼거리이면서, 막지 못하면 사람이 죽는 재난입니다. 많은 시간을 훈련, 결혼 생활, 중독에서 벗어나는 과정에 씁니다.</p></div><div><h4>탑건: 매버릭</h4><strong>속도를 체험하는 액션</strong><p>액션으로 분류합니다. 배우들이 실제 전투기에 탑승해 찍은 조종석 장면이 중심입니다. 큰 화면과 소리로 볼 이유가 예고편에서 바로 보입니다.</p></div></div>
+<p class="ask">같은 이야기를 “산불 액션”으로 만들었다면 극장에 갈 이유가 더 분명했을까요?</p></article>
+
+<article class="vs"><h3>주제</h3><div class="duo"><div><h4>온리 더 브레이브</h4><strong>책임은 때로 목숨을 요구한다</strong><p>서로를 믿는 팀이 최선을 다해도 잃을 수 있다는 이야기입니다. 관객은 존경과 슬픔을 안고 나옵니다. 배경은 미국 애리조나의 산불 진압대입니다.</p></div><div><h4>탑건: 매버릭</h4><strong>늦었어도 다시 날 수 있다</strong><p>한물갔다는 말을 듣는 사람이 다음 세대를 살려 돌아오게 하는 이야기입니다. 죄책감이 용서로 바뀌고, 관객은 해방감을 안고 나옵니다.</p></div></div>
+<p class="ask">무거운 감정은 정말 관객을 막을까요? 아니면 낯선 배경과 겹쳤을 때만 벽이 될까요?</p></article>
+
+<article class="vs"><h3>플롯 전개</h3><ol class="steps">
+<li><p>중독에 빠졌던 청년 브렌던이 딸을 위해 소방대에 지원한다.</p><b>출발</b><p>퇴역 위기의 매버릭이 교관으로 불려 온다.</p></li>
+<li><p>팀이 최정예 ‘핫샷’ 자격을 얻기까지 훈련과 일상이 쌓인다.</p><b>훈련</b><p>불가능해 보이는 임무의 조건이 먼저 나오고, 훈련마다 그 조건을 시험한다.</p></li>
+<li><p>대장 마시 부부가 아이 문제로 부딪친다. 갈등은 집 안에 있다.</p><b>갈등</b><p>옛 동료의 아들 루스터가 매버릭을 원망한다. 갈등이 임무 안에 있다.</p></li>
+<li><p>야넬 힐 산불에서 바람이 바뀌고, 대원 19명이 숨진다.</p><b>절정</b><p>훈련한 순서 그대로 임무를 치르고, 예상 밖의 탈출이 이어진다.</p></li>
+<li><p>홀로 살아남은 브렌던과 남은 가족의 시간으로 끝난다.</p><b>결말</b><p>두 사람이 함께 돌아와 화해한다.</p></li></ol>
+<p class="ask">한쪽은 목표가 늦게 드러나고, 다른 쪽은 처음부터 보입니다. 결말의 차이와 목표의 선명함 중 어느 쪽이 더 컸을까요?</p></article>
+
+<article class="vs"><h3>주연 배우들의 연기</h3><div class="seam"><img src="film/assets/fire-teller.jpg" alt="불길 앞에 선 소방대원 역의 마일스 텔러"><img src="film/assets/sky-teller.jpg" alt="전투기 앞에 앉은 조종사 역의 마일스 텔러"></div>
+<div class="duo"><div><h4>마일스 텔러, 브렌던</h4><strong>안으로 삼키는 변화</strong><p>흐트러진 청년이 조금씩 믿을 만한 사람이 됩니다. 마지막에는 살아남은 사람의 죄책감을 떠안습니다. 변화가 느리게 쌓이는 연기입니다.</p></div><div><h4>마일스 텔러, 루스터</h4><strong>바로 읽히는 감정</strong><p>콧수염과 피아노 장면으로 아버지 구스를 떠올리게 합니다. 원망하는 상대가 분명해서 표정 하나로도 관계가 전해집니다.</p></div></div>
+<div class="duo" style="margin-top:40px"><div><h4>제니퍼 코넬리, 어맨다</h4><strong>기다리는 사람의 분노</strong><p>말을 돌보는 일을 하며 남편과 정면으로 부딪칩니다. 비극의 무게를 관객에게 전하는 자리입니다.</p></div><div><h4>제니퍼 코넬리, 페니</h4><strong>숨 돌릴 여유</strong><p>주인공을 놀리고 받아 주는 옛 연인입니다. 긴장 사이에 웃음과 휴식을 만듭니다.</p></div></div>
+<div class="duo" style="margin-top:40px"><div><h4>조쉬 브롤린, 에릭 마시</h4><strong>말수 적은 대장</strong><p>감정을 누르는 연기로 실존 인물의 무게를 지킵니다. 앙상블이 중심이라 한 사람의 매력으로 끌고 가지 않습니다.</p></div><div><h4>톰 크루즈, 매버릭</h4><strong>배우와 배역이 겹치는 순간</strong><p>직접 몸을 던지는 스타라는 이미지가 배역과 겹칩니다. 1986년 전편을 기억하는 관객에게는 세월까지 연기가 됩니다.</p></div></div>
+<p class="ask">같은 두 배우가 두 영화에 나옵니다. 연기력보다 관객이 배우에게 기대한 역할이 달랐던 것은 아닐까요?</p></article>
+
+<article class="vs"><h3>개봉 조건</h3><div class="duo" id="terms"></div>
+<p class="ask">두 영화는 제작비부터 상영관 수까지 출발선이 달랐습니다. 이 차이를 빼고 작품만으로 비교할 수 있을까요?</p></article>
+</div></section>
+
+<section id="think"><div class="wrap"><h2>무엇이 달랐을까요?</h2>
+<ul class="think">
+<li><p>톰 크루즈가 나온 〈오블리비언〉은 151만 명, 〈탑건: 매버릭〉은 817만 명이었습니다.</p><strong>같은 스타에게 무엇이 더해졌을까요?</strong></li>
+<li><p>〈트론: 새로운 시작〉도 속편이었지만 43만 명에 그쳤습니다.</p><strong>한국 관객은 그 전편을 얼마나 기억하고 있었을까요?</strong></li>
+<li><p>베테랑이 신참을 이끄는 이야기는 〈온리 더 브레이브〉, 〈탑건: 매버릭〉, 〈F1 더 무비〉에 모두 있습니다.</p><strong>같은 뼈대가 왜 어떤 영화에서만 통했을까요?</strong></li>
+<li><p>크게 흥행한 두 편만 스크린이 1,000개를 넘었습니다.</p><strong>많은 상영관은 흥행의 원인일까요, 결과일까요?</strong></li>
+<li><p>〈온리 더 브레이브〉의 평점은 {{braveVote}}점으로, 관객이 서른다섯 배 많은 〈오블리비언〉의 {{oblVote}}점보다 높습니다.</p><strong>좋은 영화라는 소문은 왜 제때 퍼지지 못했을까요?</strong></li>
+</ul>
+<details><summary>이 페이지의 생각 보기</summary><p>연기나 완성도는 결정적인 원인이 아니었을 가능성이 큽니다. 〈온리 더 브레이브〉의 TMDB 평점은 {{braveVote}}점으로, 관객이 훨씬 많았던 〈오블리비언〉의 {{oblVote}}점보다 높습니다. 본 사람은 좋게 봤지만, 보러 갈 이유가 전해지지 않은 쪽에 가깝습니다.</p><p>가장 달라진 것은 ‘극장에 가야 할 이유’로 보입니다. 이름값 있는 스타, 큰 화면에서 느끼는 속도, 통쾌한 승리가 한꺼번에 갖춰졌습니다. 속편이 아닌 〈F1 더 무비〉가 같은 조합으로 약 519만 명을 모은 점이 이 해석을 뒷받침합니다.</p><p>다만 영화 다섯 편으로는 원인을 증명할 수 없습니다. 이 조건들은 늘 함께 움직였고, 홍보 규모나 경쟁작처럼 여기서 재지 못한 것도 있습니다.</p></details>
+</div></section>
+</main>
+<footer><div class="wrap">
+<p class="fine">관객 수: 영화관입장권통합전산망(KOBIS) 일별 박스오피스, {{fetched}} 조회. 일별 10위 안에 든 마지막 날까지의 누적 관객이라 최종 관객은 이보다 조금 많을 수 있습니다. 막대와 그래프의 ‘최대 스크린’과 ‘10위 안에 든 날’도 같은 자료에서 개봉일부터 셌습니다.</p>
+<p class="fine">작품 정보, 평점, 제작비, 세계 매출, 이미지: <a href="https://www.themoviedb.org/person/86270">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB. 포스터와 스틸의 권리는 각 제작사와 배급사에 있습니다.</p>
+<p class="fine">2022년 넷플릭스 공개작 〈스파이더헤드〉는 극장 관객 기록이 없어 뺐습니다.</p></div></footer>
+<script>window.LAB={{DATA}};</script>
+<script src="film/assets/gsap.min.js"></script>
+{{FILM_JS}}
+<script src="film/assets/race.js"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),F=LAB.films,IDS=["tron","oblivion","brave","maverick","f1"],nf=n=>n.toLocaleString("en-US"),man=n=>n<1e5?(n/1e4).toFixed(1)+"만":nf(Math.round(n/1e4))+"만";
+const el=(t,a={},...k)=>{const e=t==="svg"||SV.has(t)?document.createElementNS("http://www.w3.org/2000/svg",t):document.createElement(t);for(const[n,v]of Object.entries(a))e.setAttribute(n,v);e.append(...k);return e},SV=new Set(["g","path","line","circle","text","rect"]);
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,ymd=s=>+s.slice(0,4)+"년 "+ +s.slice(4,6)+"월 "+ +s.slice(6)+"일";
+
+/* HyperFrames 오프닝: 렌더 영상 대신 타임라인을 직접 넘긴다 */
+{const tl=__timelines.opening,st=$("stage"),film=$("film"),clips=[...film.querySelectorAll(".clip")],D=15;let t=0,on=false,last=0,seen=true;
+ const show=()=>{tl.seek(t,false);for(const c of clips){const s=+c.dataset.start;c.style.visibility=t>=s&&(t<s+ +c.dataset.duration||t>=D)&&(t<D||c.id==="f-sky")?"visible":"hidden"}$("seek").value=t};
+ const fit=()=>{const w=st.clientWidth,h=st.clientHeight,k=Math.max(w/1920,h/1080);film.style.transform=`translate(0px,${(h-1080*k)*.75}px) scale(${k})`};
+ const label=()=>$("play").textContent=on?"멈추기":t>=D?"다시 보기":"재생하기";
+ const tick=n=>{if(!on)return;if(seen)t=Math.min(D,t+Math.min(.1,(n-last)/1000));last=n;show();if(t>=D){on=false;label()}else requestAnimationFrame(tick)};
+ const play=()=>{if(t>=D)t=0;on=true;last=performance.now();label();requestAnimationFrame(tick)};
+ $("play").onclick=()=>{if(on){on=false;label()}else play()};$("seek").oninput=e=>{on=false;t=+e.target.value;show();label()};
+ new ResizeObserver(fit).observe(st);new IntersectionObserver(([e])=>seen=e.isIntersecting).observe(st);fit();
+ if(calm){t=D;show();label()}else{show();document.fonts.ready.then(play)}window.opening={at:x=>{on=false;t=x;show();label()},get t(){return t}}}
+
+/* 관객 고도 */
+{const W=1180,H=470,L=20,R=60,T=60,B=80,time=id=>{const o=F[id].open;return Date.UTC(+o.slice(0,4),+o.slice(4,6)-1,+o.slice(6))},t0=time("tron"),t1=time("f1"),X=id=>L+70+(time(id)-t0)/(t1-t0)*(W-L-R-150),Y=v=>H-B-v/9e6*(H-T-B),s=el("svg",{viewBox:`0 0 ${W} ${H}`,role:"group","aria-label":"장편 다섯 편의 한국 관객 수"});
+ for(const v of[0,2e6,4e6,6e6,8e6]){s.append(el("line",{x1:L,x2:W,y1:Y(v),y2:Y(v),stroke:v?"#D3DDE3":"#0E1B26"}));if(v)s.append(el("text",{x:W,y:Y(v)-7,"text-anchor":"end","font-size":14,style:"fill:#4F606C"},v/1e4+"만 명"))}
+ const seg=(a,b,c)=>el("line",{x1:X(a),y1:Y(F[a].total),x2:X(b),y2:Y(F[b].total),stroke:c,class:"leg",pathLength:1,"stroke-width":a==="brave"?4:2});
+ s.append(seg("tron","oblivion","#7C8F9B"),seg("oblivion","brave","#7C8F9B"),seg("brave","maverick","#0B6F7E"),seg("maverick","f1","#7C8F9B"));
+ const col={brave:"#C23A14",maverick:"#0B6F7E"},pos={maverick:["end",-20,-2],f1:["middle",0,-24],brave:["middle",-34,-24]};
+ for(const id of IDS){const f=F[id],x=X(id),y=Y(f.total),[an,dx,dy]=pos[id]||["middle",0,-24],g=el("g",{role:"button",tabindex:0,"aria-label":f.title+" "+nf(f.total)+"명","data-id":id});
+  g.append(el("rect",{x:x-(an==="end"?210:80),y:y-70,width:an==="end"?240:160,height:H-B+60-(y-70),fill:"transparent"}),el("circle",{class:"ring",cx:x,cy:y,r:14,fill:"none",stroke:"none","stroke-width":2}),el("circle",{cx:x,cy:y,r:8,fill:col[id]||"#4F606C",stroke:"#F1F5F7","stroke-width":2}),el("text",{class:"n",x:x+dx,y:y+dy,"text-anchor":an,"font-size":id==="maverick"?32:23,style:`fill:${col[id]||"#0E1B26"}`},man(f.total)),el("text",{x:id==="maverick"?x+dx:x,y:id==="maverick"?y+24:H-B+30,"text-anchor":an,"font-size":16,"font-weight":700},f.title),el("text",{x,y:H-B+(id==="maverick"?30:52),"text-anchor":"middle","font-size":14,style:"fill:#4F606C"},f.open.slice(0,4)));
+  g.onclick=()=>{halt();pick(id)};g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();halt();pick(id)}};s.append(g)}
+ $("path").append(s);$("path").scrollLeft=9999;
+ const pick=id=>{const f=F[id];s.querySelectorAll("g[data-id]").forEach(g=>{const on=g.dataset.id===id;g.setAttribute("aria-pressed",on);g.querySelector(".ring").setAttribute("stroke",on?"#0E1B26":"none")});
+  const row=(k,v,t)=>el("div",{},el("dt",{},k),el("dd",t?{class:"t"}:{},v));
+  $("sheet").replaceChildren(el("img",{src:`film/assets/poster-${id}.jpg`,alt:f.title+" 포스터"}),el("div",{},el("h3",{},f.title),el("p",{class:"fine"},ymd(f.open)+" 한국 개봉"),el("dl",{},row("한국 관객",nf(f.total)),row("최고 순위",f.best+"위"),row("최대 스크린",nf(f.screens)),row("10위 안에 든 날",f.days+"일"),row("TMDB 평점",f.vote.toFixed(1)),row("KOBIS 장르",f.genreKobis.join(", "),1))))};
+ /* 화면에 들어오면 선이 개봉 순서대로 이어지고 기록도 따라 바뀐다. 영화를 직접 누르면 멈춘다. */
+ const legs=[...s.querySelectorAll(".leg")],dots=IDS.map(i=>s.querySelector(`g[data-id=${i}]`)),box=$("path");let timers=[],own=false;
+ const all=()=>[...legs,...dots].forEach(x=>x.classList.remove("wait")),clear=()=>{timers.forEach(clearTimeout);timers=[]};
+ function halt(){own=true;clear();all();$("sheet").setAttribute("aria-live","polite")}
+ const follow=id=>{if(box.scrollWidth>box.clientWidth)box.scrollTo({left:X(id)/W*s.clientWidth-box.clientWidth*.6,behavior:"smooth"})};
+ const run=()=>{clear();$("sheet").setAttribute("aria-live","off");[...legs,...dots].forEach(x=>x.classList.add("wait"));IDS.forEach((id,i)=>{const at=200+i*2000;if(i)timers.push(setTimeout(()=>{legs[i-1].classList.remove("wait");follow(id)},at-800));timers.push(setTimeout(()=>{dots[i].classList.remove("wait");if(!i)follow(id);pick(id)},at))})};
+ pick(calm?"brave":"tron");if(!calm){let inside=false;legs.concat(dots).forEach(x=>x.classList.add("wait"));new IntersectionObserver(([e])=>{if(own)return;if(e.intersectionRatio>=.5&&!inside){inside=true;run()}else if(!e.isIntersecting&&inside){inside=false;clear()}},{threshold:[0,.5]}).observe(box)}}
+
+/* 격차 나누기 */
+{const a=F.brave,b=F.maverick,box=(t,x,y,u,n)=>el("div",{},el("h3",{},t),el("b",{class:"fire"},x,el("i",{},u)),el("b",{class:"sky"},y,el("i",{},u)),el("p",{class:"fine"},n));
+ $("gap").append(box("최대 스크린",nf(a.screens),nf(b.screens),"개",`${(b.screens/a.screens).toFixed(1)}배 차이`),box("6일 동안 상영한 횟수",nf(a.shows6),nf(b.shows6),"회",`${(b.shows6/a.shows6).toFixed(1)}배 차이`),box("6일 동안 상영 1회당 관객",a.perShow.toFixed(1),b.perShow.toFixed(1),"명",`${(b.perShow/a.perShow).toFixed(1)}배 차이`));
+ const money=n=>n>=1e8?(n/1e8).toFixed(1)+"억 달러":nf(Math.round(n/1e4))+"만 달러";
+ const col=(f,h,s,p)=>el("div",{},el("h4",{},f.title),el("strong",{},s),el("p",{},p));
+ $("terms").append(col(a,"","비수기에 조용히",`${ymd(a.open)} 개봉, 최대 ${nf(a.screens)}개 스크린. 미국보다 넉 달 넘게 늦었습니다. 제작비 ${money(a.budget)}, 세계 매출 ${money(a.revenue)}로 한국 밖에서도 부진했습니다.`),col(b,"","여름에 크게",`${ymd(b.open)} 개봉, 최대 ${nf(b.screens)}개 스크린. 거리두기가 풀린 뒤 첫 여름이었고, 개봉 직전 톰 크루즈가 한국을 찾았습니다. 제작비 ${money(b.budget)}, 세계 매출 ${money(b.revenue)}입니다.`))}
+
+</script>
+</body></html>
