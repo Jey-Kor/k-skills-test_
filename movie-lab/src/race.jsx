@@ -37,8 +37,8 @@ const Race = () => {
       {grid.map(v => <div key={v} style={{ position: 'absolute', left: pad, right: pad, bottom: v / max * h, borderTop: '1px solid #C9D4DB' }}><span style={{ position: 'absolute', right: 0, bottom: 2, fontSize: small * .8, color: '#566773' }}>{f < 246 || tall ? v / 1e4 + '만 명' : ''}</span></div>)}
       <div style={{ position: 'absolute', left: pad, right: pad, bottom: 0, borderTop: '2px solid #0E1B26' }} />
       <div style={{ position: 'absolute', left: pad, bottom: 0, display: 'flex', gap: tall ? 48 : 70 }}>
-        <Column img="film/assets/fire-stand.jpg" value={vb} max={max} h={h} w={w} name={tall ? '브레이브' : '온리 더 브레이브'} day={Math.ceil(db)} color="#D2431B" big={big} small={small} />
-        <Column img="film/assets/sky-stand.jpg" value={vm} max={max} h={h} w={w} name={tall ? '매버릭' : '탑건: 매버릭'} day={f < 84 ? 0 : Math.max(1, Math.floor(dm))} color="#0B6F7E" big={big} small={small} />
+        <Column img={window.LAB.img['fire-stand']} value={vb} max={max} h={h} w={w} name={tall ? '브레이브' : '온리 더 브레이브'} day={Math.ceil(db)} color="#D2431B" big={big} small={small} />
+        <Column img={window.LAB.img['sky-stand']} value={vm} max={max} h={h} w={w} name={tall ? '매버릭' : '탑건: 매버릭'} day={f < 84 ? 0 : Math.max(1, Math.floor(dm))} color="#0B6F7E" big={big} small={small} />
       </div></div>
     {f >= 246 && <div style={{ position: 'absolute', ...(tall ? { left: pad, top: height * .36 } : { right: pad, top: height * .24 }), transform: `scale(${interpolate(slam, [0, 1], [2.4, 1])})`, transformOrigin: tall ? '0% 50%' : '100% 50%', opacity: interpolate(f, [246, 250], [0, 1], clamp), textAlign: tall ? 'left' : 'right', background: '#fff', padding: tall ? '4px 14px 8px 0' : '0 0 8px 14px' }}>
       <div style={{ font: `650 ${tall ? 104 : 190}px/1 "Saira Variable"`, fontStretch: '125%', letterSpacing: '-.05em' }}>{ratio}<span style={{ font: `800 ${tall ? 48 : 80}px "SUIT Variable"`, letterSpacing: 0 }}>배</span></div></div>}

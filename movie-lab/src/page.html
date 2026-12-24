@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>기사회생한 감독, 조셉 코신스키</title>
+{{IMG_BACKUP}}
 {{FILM_CSS}}
 <style>
 @property --h{syntax:"<percentage>";inherits:false;initial-value:0%}
@@ -151,7 +152,7 @@ const calm=matchMedia("(prefers-reduced-motion:reduce)").matches,ymd=s=>+s.slice
  $("path").append(s);$("path").scrollLeft=9999;
  const pick=id=>{const f=F[id];s.querySelectorAll("g[data-id]").forEach(g=>{const on=g.dataset.id===id;g.setAttribute("aria-pressed",on);g.querySelector(".ring").setAttribute("stroke",on?"#0E1B26":"none")});
   const row=(k,v,t)=>el("div",{},el("dt",{},k),el("dd",t?{class:"t"}:{},v));
-  $("sheet").replaceChildren(el("img",{src:`film/assets/poster-${id}.jpg`,alt:f.title+" 포스터"}),el("div",{},el("h3",{},f.title),el("p",{class:"fine"},ymd(f.open)+" 한국 개봉"),el("dl",{},row("한국 관객",nf(f.total)),row("최고 순위",f.best+"위"),row("최대 스크린",nf(f.screens)),row("10위 안에 든 날",f.days+"일"),row("TMDB 평점",f.vote.toFixed(1)),row("KOBIS 장르",f.genreKobis.join(", "),1))))};
+  $("sheet").replaceChildren(el("img",{src:LAB.img["poster-"+id],alt:f.title+" 포스터"}),el("div",{},el("h3",{},f.title),el("p",{class:"fine"},ymd(f.open)+" 한국 개봉"),el("dl",{},row("한국 관객",nf(f.total)),row("최고 순위",f.best+"위"),row("최대 스크린",nf(f.screens)),row("10위 안에 든 날",f.days+"일"),row("TMDB 평점",f.vote.toFixed(1)),row("KOBIS 장르",f.genreKobis.join(", "),1))))};
  /* 화면에 들어오면 선이 개봉 순서대로 이어지고 기록도 따라 바뀐다. 영화를 직접 누르면 멈춘다. */
  const legs=[...s.querySelectorAll(".leg")],dots=IDS.map(i=>s.querySelector(`g[data-id=${i}]`)),box=$("path");let timers=[],own=false;
  const all=()=>[...legs,...dots].forEach(x=>x.classList.remove("wait")),clear=()=>{timers.forEach(clearTimeout);timers=[]};

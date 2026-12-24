@@ -38,7 +38,7 @@ const both = new Set(films.maverick.people.map(p => p[0]));
 const shared = [...new Map(films.brave.people.filter(p => both.has(p[0])).map(p => [p[0], p.slice(1)])).values()];
 for (const f of Object.values(films)) delete f.people;
 fs.writeFileSync(new URL('src/data.json', root), JSON.stringify({ fetched: new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10), films, shared }, null, 1));
-const shots = { 'fire-stand': 'ybcmJkwCO6dOeusdh7KoCeksTTi', 'sky-stand': 'm1aaLpSnmq72jMu5vIbBEdyR508', 'fire-line': 'jKedaMadYD1nOZaoAvP10qvQTDH', 'fire-teller': '92yVguLcpWufCFaeVMmauelNm4A', 'fire-pair': 'ooks6vWS4KcaU4JtHmvOQy1AcMI', 'sky-cockpit': 'mP1ORf8BGcG0bdtHYhqUt9yUhUT', 'sky-teller': 'oUBuw2s360RwbSMsl39j3ZKyAHI', 'sky-cruise': '6pERIp8Z715MypHIuQraXBJsiYf' };
+const shots = JSON.parse(fs.readFileSync(new URL('src/shots.json', root), 'utf8'));
 const save = async (path, size, name) => fs.writeFileSync(new URL(`film/assets/${name}.jpg`, root), Buffer.from(await (await get(`https://image.tmdb.org/t/p/${size}${path}`)).arrayBuffer()));
 await Promise.all([...Object.entries(shots).map(([n, p]) => save(`/${p}.jpg`, 'w1280', n)), ...Object.entries(films).map(([n, f]) => save(f.poster, 'w342', 'poster-' + n))]);
 for (const f of Object.values(films)) console.log(f.title, f.total, f.last, f.days, f.screens, f.perShow.toFixed(1), f.best);
